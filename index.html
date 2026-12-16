@@ -256,10 +256,5 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ devoHoy
 if(POR_ID[location.hash.slice(1)]) mostrar(location.hash.slice(1));
 if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script>
-/* Contador de visitas (GoatCounter): solo cuenta que se abrió la app; no envía lo que escribes */
-window.goatcounter={path:function(p){return (navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'/abierta-desde-icono':'/visita-navegador'}};
-</script>
-<script data-goatcounter="https://versiculoparati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

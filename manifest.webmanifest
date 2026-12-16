@@ -3,7 +3,7 @@
  "short_name": "Versículo para ti",
  "description": "Escribe cómo te sientes o elige un tema y recibe un versículo de la Biblia con una palabra de ánimo.",
  "lang": "es",
- "start_url": "./",
+ "start_url": "index.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
