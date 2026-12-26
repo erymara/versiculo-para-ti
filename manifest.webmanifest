@@ -3,15 +3,15 @@
  "short_name": "Versículo para ti",
  "description": "Escribe cómo te sientes o elige un tema y recibe un versículo de la Biblia con una palabra de ánimo.",
  "lang": "es",
- "start_url": "index.html",
+ "start_url": "index.html?v=38",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#1a2b45",
  "theme_color": "#fbf3ec",
  "icons": [
-  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {"src": "icons/icon-192-v2.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icons/icon-512-v2.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icons/icon-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ]
 }
