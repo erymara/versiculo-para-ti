@@ -160,12 +160,13 @@ function dibujarImagen(ctx,logo,d){
   if(logo){ctx.save();rectRedondo(ctx,lx,ly,L,L,38);ctx.clip();ctx.drawImage(logo,lx,ly,L,L);ctx.restore();
     ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=4;rectRedondo(ctx,lx,ly,L,L,38);ctx.stroke()}
   ctx.fillStyle='#ffffff';ctx.font=`600 60px ${SERIF}`;ctx.fillText('Un versículo para ti',W/2,ly+L+76);
-  const dy=LEMA?50:0;
+  const dy=(LEMA?50:0)-(d.arriba?0:50);
   if(LEMA){ctx.fillStyle='#f3d58a';ctx.font=`italic 36px ${SERIF}`;ctx.fillText(LEMA,W/2,ly+L+126)}
   // "Versículo para hoy" y la fecha
-  ctx.fillStyle='#f3c96b';ctx.font=`700 32px ${SANS}`;espaciado(ctx,4);
+  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 32px ${SANS}`;espaciado(ctx,4);
   ctx.fillText(d.arriba.toUpperCase(),W/2+2,ly+L+136+dy);espaciado(ctx,0);
-  ctx.fillStyle='#e6dccb';ctx.font=`500 38px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);
+  ctx.fillStyle='#e6dccb';ctx.font=`500 38px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);}
+  else{ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);}
 
   // tarjeta
   const cx=60,cy=ly+L+226+dy,cw=W-120,ch=1470-cy;
@@ -348,12 +349,12 @@ function devoHoy(){
   </article>`;
   setTimeout(()=>imagenDevo(d),300);
 }
-function datosDevo(d){return {arriba:'Versículo para hoy',fecha:diaTexto(),titulo:d.ti,verso:d.t,ref:d.r+(d.p?' (parte)':''),
+function datosDevo(d){return {arriba:'',fecha:diaTexto(),titulo:d.ti,verso:d.t,ref:d.r+(d.p?' (parte)':''),
   secciones:[{etiqueta:'Reflexión:',texto:d.re},{etiqueta:'Oración:',texto:d.o,caja:true}]}}
 function imagenDevo(d){return hacerImagen('devo-'+fechaHoy(),datosDevo(d),'versiculo-para-hoy-'+fechaHoy()+'.png')}
 function compartirDevo(){
   const d=DEVOS[fechaHoy()]; if(!d) return;
-  const txt=`📖 *Versículo para hoy · ${diaTexto()}*\n*${d.ti}*\n\n“${d.t}”\n— ${d.r} (${VERSION})\n\n*Reflexión:* ${d.re}\n\n*Oración:* ${d.o}\n\n${INVITA}`;
+  const txt=`📖 *Un versículo para ti · ${diaTexto()}*\n*${d.ti}*\n\n“${d.t}”\n— ${d.r} (${VERSION})\n\n*Reflexión:* ${d.re}\n\n*Oración:* ${d.o}\n\n${INVITA}`;
   compartirConImagen(imagenDevo(d),txt);
 }
 
