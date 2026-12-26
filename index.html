@@ -105,7 +105,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
    <div id="lista"></div>
   </div>
   <div class="actions"><button class="btn main wide" data-a="regalar" type="button">🎁 Regalar esta app</button></div>
-  <p class="credit">Textos bíblicos: Reina-Valera 1909 (dominio público), con la ortografía actualizada y «el Señor» en lugar de «Jehová», para que la usen católicos y evangélicos.</p>
+  <p class="credit">Textos bíblicos: Reina-Valera 1909 (dominio público), con la ortografía actualizada y «el Señor» en lugar de «Jehová», para que la usen católicos y evangélicos.<br>Versión 40</p>
  </section>
 
  <section id="ver" hidden>
@@ -399,7 +399,14 @@ $('#buscar').addEventListener('submit',e=>{
 devoHoy(); deHoy(); pintarGuardados();
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ devoHoy(); deHoy(); } });
 if(POR_ID[location.hash.slice(1)]) mostrar(location.hash.slice(1));
-if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  // busca la versión nueva al abrir y al volver a la app; cuando llega, recarga una vez
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); });
+  }).catch(()=>{}));
+  let recargada=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!recargada){ recargada=true; location.reload(); } });
+}
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "eec2d0d5d8cc4aeca5c941b5ed1c0cb2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
