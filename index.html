@@ -12,6 +12,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Versículo para ti">
 <title>Un versículo para ti</title>
+<meta name="description" content="Escribe cómo te sientes y recibe un versículo de la Biblia con una palabra de ánimo, y un devocional para cada día. Gratis.">
+<link rel="canonical" href="https://erymara.github.io/versiculo-para-ti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Un versículo para ti">
+<meta property="og:title" content="Un versículo para ti">
+<meta property="og:description" content="Escribe cómo te sientes y recibe un versículo de la Biblia, con un devocional para cada día. Gratis.">
+<meta property="og:url" content="https://erymara.github.io/versiculo-para-ti/">
+<meta property="og:image" content="https://erymara.github.io/versiculo-para-ti/og-image.png">
+<meta property="og:image:secure_url" content="https://erymara.github.io/versiculo-para-ti/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Un versículo para ti: un corazón sobre una Biblia abierta">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Un versículo para ti">
+<meta name="twitter:description" content="Escribe cómo te sientes y recibe un versículo de la Biblia, con un devocional para cada día. Gratis.">
+<meta name="twitter:image" content="https://erymara.github.io/versiculo-para-ti/og-image.png">
 <style>
 :root{--bg:#fbf3ec;--card:#fffaf6;--ink:#3b2a33;--soft:#7a6470;--plum:#6b3e75;--rose:#e8a3b3;--rose2:#f7dde3;--gold:#d9a441;--line:#ecdcd3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -108,6 +126,120 @@ const VERSION='RV1909';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zñ0-9 ]/g,' ');
 const VACIAS=new Set('a al de del la el los las lo un una unos unas y o u que me mi mis te tu se le por para con sin en es son esta estoy estas siento siente sentir tengo tiene hoy muy mas pero porque como cuando ya yo no si su sus le les nos hay ser fue todo toda nada algo mucho poco tan solo puedo puede hacer dios'.split(' '));
 
+// ===== Imagen para compartir (Estados de WhatsApp e Instagram), 1080x1920 =====
+const APP_URL='https://erymara.github.io/versiculo-para-ti/';
+const APP_URL_CORTO='erymara.github.io/versiculo-para-ti';
+const SERIF='Georgia,"Times New Roman",serif';
+const SANS='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+
+function partirLineas(ctx,texto,maxW,sangria){
+  const out=[];let linea='';
+  for(const p of String(texto).split(/\s+/).filter(Boolean)){
+    const prueba=linea?linea+' '+p:p;
+    const limite=out.length?maxW:maxW-(sangria||0);
+    if(linea&&ctx.measureText(prueba).width>limite){out.push(linea);linea=p}else linea=prueba;
+  }
+  if(linea)out.push(linea);return out;
+}
+function rectRedondo(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function espaciado(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px'}
+
+// d = {arriba, fecha, titulo, verso, ref, secciones:[{etiqueta, texto, caja}]}
+function dibujarImagen(ctx,logo,d){
+  const W=1080,H=1920;
+  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7b4886');g.addColorStop(1,'#4a2752');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const rg=ctx.createRadialGradient(W/2,300,10,W/2,300,560);rg.addColorStop(0,'rgba(247,221,227,.30)');rg.addColorStop(1,'rgba(247,221,227,0)');
+  ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';
+
+  // logo y nombre de la app
+  const L=160,lx=(W-L)/2,ly=190;
+  if(logo){ctx.save();rectRedondo(ctx,lx,ly,L,L,38);ctx.clip();ctx.drawImage(logo,lx,ly,L,L);ctx.restore();
+    ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=4;rectRedondo(ctx,lx,ly,L,L,38);ctx.stroke()}
+  ctx.fillStyle='#ffffff';ctx.font=`600 60px ${SERIF}`;ctx.fillText('Un versículo para ti',W/2,ly+L+76);
+  // "Versículo para hoy" y la fecha
+  ctx.fillStyle='#f3c96b';ctx.font=`700 32px ${SANS}`;espaciado(ctx,4);
+  ctx.fillText(d.arriba.toUpperCase(),W/2+2,ly+L+136);espaciado(ctx,0);
+  ctx.fillStyle='#f7dde3';ctx.font=`500 38px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186);
+
+  // tarjeta
+  const cx=60,cy=ly+L+226,cw=W-120,ch=1470-cy;
+  const padX=64,padY=58,iw=cw-2*padX,ih=ch-2*padY;
+  function medir(s){
+    const b=[];let h=0;
+    if(d.titulo){ctx.font=`700 ${Math.round(54*s)}px ${SERIF}`;const ls=partirLineas(ctx,d.titulo,iw);const lh=54*s*1.22;
+      b.push({tipo:'txt',font:ctx.font,color:'#6b3e75',ls,lh,y:h});h+=ls.length*lh+34*s}
+    ctx.font=`${Math.round(50*s)}px ${SERIF}`;{const ls=partirLineas(ctx,'“'+d.verso+'”',iw);const lh=50*s*1.42;
+      b.push({tipo:'txt',font:ctx.font,color:'#3b2a33',ls,lh,y:h});h+=ls.length*lh+16*s}
+    ctx.font=`700 ${Math.round(36*s)}px ${SANS}`;b.push({tipo:'txt',font:ctx.font,color:'#6b3e75',ls:[d.ref+'  ·  RV1909'],lh:36*s*1.4,y:h});h+=36*s*1.4+34*s;
+    (d.secciones||[]).forEach((sec,n)=>{
+      const fs=Math.round(36*s),lh=fs*1.42,pad=sec.caja?30*s:0;
+      ctx.font=`700 ${fs}px ${SANS}`;const etiqueta=sec.etiqueta?sec.etiqueta+' ':'';const ew=ctx.measureText(etiqueta).width;
+      const fuente=`${sec.caja?'italic ':''}${fs}px ${SANS}`;ctx.font=fuente;
+      const ls=partirLineas(ctx,sec.texto,iw-(sec.caja?2*pad+10:0),ew);
+      const bh=ls.length*lh+2*pad-(sec.caja?(lh-fs)*.6:(lh-fs));
+      if(n)h+=26*s;
+      b.push({tipo:'sec',caja:sec.caja,fuente,fs,pad,lh,ls,etiqueta,ew,y:h,h:bh});h+=bh});
+    if(!(d.secciones||[]).length)h-=34*s;
+    return {b,h};
+  }
+  let s=1,m=medir(s);
+  while(m.h>ih&&s>0.5){s-=0.03;m=medir(s)}
+  // si el texto es corto, la tarjeta se achica y queda centrada
+  const chU=Math.max(560,Math.min(ch,m.h+2*padY)),cyU=cy+(ch-chU)/2;
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=40;ctx.shadowOffsetY=14;
+  ctx.fillStyle='#fffaf6';rectRedondo(ctx,cx,cyU,cw,chU,44);ctx.fill();ctx.restore();
+
+  let top=cyU+padY+Math.max(0,(chU-2*padY-m.h)/2);
+  for(const x of m.b){
+    if(x.tipo==='txt'){ctx.font=x.font;ctx.fillStyle=x.color;ctx.textAlign='center';
+      x.ls.forEach((l,i)=>ctx.fillText(l,W/2,top+x.y+(i+0.8)*x.lh));}
+    else{const bx=cx+padX,by=top+x.y,bw=iw;
+      if(x.caja){ctx.fillStyle='#fdf3e4';rectRedondo(ctx,bx,by,bw,x.h,18);ctx.fill();ctx.fillStyle='#d9a441';ctx.fillRect(bx,by,10,x.h)}
+      ctx.textAlign='left';const tx=x.caja?bx+10+x.pad:bx;
+      x.ls.forEach((l,i)=>{const y=by+x.pad+x.fs+i*x.lh;
+        if(i===0&&x.etiqueta){ctx.font=`700 ${x.fs}px ${SANS}`;ctx.fillStyle='#6b3e75';ctx.fillText(x.etiqueta,tx,y)}
+        ctx.font=x.fuente;ctx.fillStyle='#3b2a33';ctx.fillText(l,tx+(i===0?x.ew:0),y)});
+    }
+  }
+
+  // invitación y enlace
+  ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font=`500 36px ${SANS}`;
+  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1550);
+  ctx.font=`700 38px ${SANS}`;const lw=ctx.measureText(APP_URL_CORTO).width+72;
+  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1584,lw,80,40);ctx.fill();
+  ctx.fillStyle='#6b3e75';ctx.fillText(APP_URL_CORTO,W/2,1637);
+}
+
+let cacheImg={};
+function cargarLogo(){if(!cargarLogo.p)cargarLogo.p=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='icons/icon-512.png'});return cargarLogo.p}
+// crea la imagen de antemano para que al tocar Compartir salga al instante
+function hacerImagen(clave,datos,nombre){
+  if(cacheImg[clave])return cacheImg[clave];
+  const p=cargarLogo().then(logo=>new Promise(res=>{
+    try{const c=document.createElement('canvas');c.width=1080;c.height=1920;dibujarImagen(c.getContext('2d'),logo,datos);
+      c.toBlob(b=>{if(!b)return res(null);p.file=new File([b],nombre,{type:'image/png'});res(p.file)},'image/png')}
+    catch(e){res(null)}}));
+  cacheImg[clave]=p;return p;
+}
+function compartirTexto(txt){
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
+  else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+}
+async function compartirConImagen(p,txt){
+  const file=p.file||await p;
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text:txt})}
+    catch(e){if(e&&e.name==='NotAllowedError')avisar('Toca Compartir otra vez')}
+    return;
+  }
+  if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
+  compartirTexto(txt);
+}
+function diaTexto(){return new Date().toLocaleDateString('es',{day:'numeric',month:'long'})}
+const INVITA=`Si quieres seguir recibiendo esto, entra aquí:\n${APP_URL}`;
+
 let actual=null, pos=0;
 const vistos={};
 
@@ -143,7 +275,7 @@ function mostrar(id,{aviso='',otros=[]}={}){
   else tb.hidden=true;
   $('#inicio').hidden=true; $('#ver').hidden=false; window.scrollTo(0,0);
 }
-function pintar(){ $('#tarjeta').innerHTML=tarjeta(actual,actual.v[pos]); }
+function pintar(){ $('#tarjeta').innerHTML=tarjeta(actual,actual.v[pos]); setTimeout(prepararVerso,50); }
 
 function irInicio(){ $('#ver').hidden=true; $('#inicio').hidden=false; actual=null; window.scrollTo(0,0) }
 
@@ -166,12 +298,18 @@ function buscar(texto){
   return puntos;
 }
 
+function datosVerso(){const v=actual.v[pos];return {arriba:actual.n,fecha:diaTexto(),verso:v.t,ref:v.r+(v.p?' (parte)':''),secciones:[{texto:v.a,caja:true}]}}
+function claveVerso(){return 'v-'+actual.id+'-'+pos+'-'+fechaHoy()}
+function imagenVerso(){return hacerImagen(claveVerso(),datosVerso(),'versiculo-para-ti.png')}
+function prepararVerso(){
+  if(!actual) return;
+  for(const k in cacheImg) if(k.startsWith('v-')&&k!==claveVerso()) delete cacheImg[k];
+  imagenVerso();
+}
 function compartir(){
   const v=actual.v[pos];
-  const url=location.origin+location.pathname;
-  const txt=`“${v.t}”\n— ${v.r} (${VERSION})\n\n${v.a}\n\nUn versículo para ti: ${url}`;
-  if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); }
-  else { window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); }
+  const txt=`*Un versículo para ti* · ${actual.n}\n\n“${v.t}”\n— ${v.r} (${VERSION})\n\n${v.a}\n\n${INVITA}`;
+  compartirConImagen(imagenVerso(),txt);
 }
 
 function avisar(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(avisar.h);avisar.h=setTimeout(()=>t.classList.remove('on'),1800)}
@@ -204,13 +342,15 @@ function devoHoy(){
    <p class="oracion"><b>Oración:</b> ${d.o}</p>
    <div class="actions"><button class="btn main wide" data-a="devo-compartir" type="button">Compartir devocional</button></div>
   </article>`;
+  setTimeout(()=>imagenDevo(d),300);
 }
+function datosDevo(d){return {arriba:'Versículo para hoy',fecha:diaTexto(),titulo:d.ti,verso:d.t,ref:d.r+(d.p?' (parte)':''),
+  secciones:[{etiqueta:'Reflexión:',texto:d.re},{etiqueta:'Oración:',texto:d.o,caja:true}]}}
+function imagenDevo(d){return hacerImagen('devo-'+fechaHoy(),datosDevo(d),'versiculo-para-hoy-'+fechaHoy()+'.png')}
 function compartirDevo(){
   const d=DEVOS[fechaHoy()]; if(!d) return;
-  const url=location.origin+location.pathname;
-  const txt=`${d.ti}\n\n“${d.t}”\n— ${d.r} (${VERSION})\n\n${d.re}\n\nOración: ${d.o}\n\nUn versículo para ti: ${url}`;
-  if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); }
-  else { window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); }
+  const txt=`📖 *Versículo para hoy · ${diaTexto()}*\n*${d.ti}*\n\n“${d.t}”\n— ${d.r} (${VERSION})\n\n*Reflexión:* ${d.re}\n\n*Oración:* ${d.o}\n\n${INVITA}`;
+  compartirConImagen(imagenDevo(d),txt);
 }
 
 function regalar(){
