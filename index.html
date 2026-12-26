@@ -165,9 +165,12 @@ function dibujarImagen(ctx,logo,d){
     ctx.save();ctx.beginPath();rectRedondo(ctx,X(132),Y(96),262*k,336*k,16*k);
     ctx.moveTo(X(300),Y(426));ctx.lineTo(X(314),Y(426));ctx.lineTo(X(314),Y(476));ctx.lineTo(X(307),Y(466));ctx.lineTo(X(300),Y(476));ctx.closePath();
     ctx.clip();ctx.drawImage(logo,sx,sy,270,sh,bx,ly,bw,L);ctx.restore()}
-  const tx0=(bx+bw+W)/2+10;ctx.textAlign='center';
-  ctx.fillStyle='#ffffff';ctx.font=`600 66px ${SERIF}`;ctx.fillText('Un versículo',tx0,ly+(d.arriba?160:185));ctx.fillText('para ti',tx0,ly+(d.arriba?236:261));
-  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,ly+300);espaciado(ctx,0)}
+  const tx0=(bx+bw+W)/2;ctx.textAlign='center';
+  // el nombre tan grande como quepa en la columna derecha
+  let tfs=120;ctx.font=`600 ${tfs}px ${SERIF}`;while(ctx.measureText('Un versículo').width>W-(bx+bw)-120&&tfs>50){tfs-=2;ctx.font=`600 ${tfs}px ${SERIF}`}
+  const tlh=tfs*1.1,tbh=2*tlh+(d.arriba?64:0),t1=ly+(L-tbh)/2+tfs*0.9;
+  ctx.fillStyle='#ffffff';ctx.fillText('Un versículo',tx0,t1);ctx.fillText('para ti',tx0,t1+tlh);
+  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,t1+tlh+66);espaciado(ctx,0)}
   // la fecha abajo, centrada en todo el ancho
   ctx.textAlign='center';ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+58);
 
