@@ -166,14 +166,13 @@ function dibujarImagen(ctx,logo,d){
     ctx.moveTo(X(300),Y(426));ctx.lineTo(X(314),Y(426));ctx.lineTo(X(314),Y(476));ctx.lineTo(X(307),Y(466));ctx.lineTo(X(300),Y(476));ctx.closePath();
     ctx.clip();ctx.drawImage(logo,sx,sy,270,sh,bx,ly,bw,L);ctx.restore()}
   const tx0=(bx+bw+W)/2+10;ctx.textAlign='center';
-  ctx.fillStyle='#ffffff';ctx.font=`600 66px ${SERIF}`;ctx.fillText('Un versículo',tx0,ly+150);ctx.fillText('para ti',tx0,ly+226);
-  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,ly+286);espaciado(ctx,0);
-    ctx.fillStyle='#e6dccb';ctx.font=`500 36px ${SANS}`;ctx.fillText(d.fecha,tx0,ly+330)}
-  else{ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,tx0,ly+296)}
-  ctx.textAlign='center';
+  ctx.fillStyle='#ffffff';ctx.font=`600 66px ${SERIF}`;ctx.fillText('Un versículo',tx0,ly+(d.arriba?160:185));ctx.fillText('para ti',tx0,ly+(d.arriba?236:261));
+  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,ly+300);espaciado(ctx,0)}
+  // la fecha abajo, centrada en todo el ancho
+  ctx.textAlign='center';ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+58);
 
   // tarjeta
-  const cx=36,cy=ly+L+28,cw=W-72,ch=1518-cy;
+  const cx=36,cy=ly+L+86,cw=W-72,ch=1518-cy;
   const padX=56,padY=54,iw=cw-2*padX,ih=ch-2*padY;
   function medir(s){
     const b=[];let h=0;
