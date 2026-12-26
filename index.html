@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Un versículo para ti">
 <meta property="og:title" content="Un versículo para ti">
-<meta property="og:description" content="Escribe cómo te sientes y recibe un versículo de la Biblia, con un devocional para cada día. Gratis.">
+<meta property="og:description" content="Dios te habla, justo cuando lo necesitas. Escribe cómo te sientes y recibe un versículo de la Biblia, con un devocional para cada día. Gratis.">
 <meta property="og:url" content="https://erymara.github.io/versiculo-para-ti/">
 <meta property="og:image" content="https://erymara.github.io/versiculo-para-ti/og-image.png">
 <meta property="og:image:secure_url" content="https://erymara.github.io/versiculo-para-ti/og-image.png">
@@ -28,7 +28,7 @@
 <meta property="og:locale" content="es_LA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Un versículo para ti">
-<meta name="twitter:description" content="Escribe cómo te sientes y recibe un versículo de la Biblia, con un devocional para cada día. Gratis.">
+<meta name="twitter:description" content="Dios te habla, justo cuando lo necesitas. Escribe cómo te sientes y recibe un versículo de la Biblia, con un devocional para cada día. Gratis.">
 <meta name="twitter:image" content="https://erymara.github.io/versiculo-para-ti/og-image.png">
 <style>
 :root{--bg:#fbf3ec;--card:#fffaf6;--ink:#3b2a33;--soft:#7a6470;--plum:#6b3e75;--rose:#e8a3b3;--rose2:#f7dde3;--gold:#d9a441;--line:#ecdcd3}
@@ -129,6 +129,7 @@ const VACIAS=new Set('a al de del la el los las lo un una unos unas y o u que me
 // ===== Imagen para compartir (Estados de WhatsApp e Instagram), 1080x1920 =====
 const APP_URL='https://erymara.github.io/versiculo-para-ti/';
 const VERSION_IMG='RV1909 adaptada';
+const LEMA='Dios te habla, justo cuando lo necesitas';
 const APP_URL_CORTO='erymara.github.io/versiculo-para-ti';
 const SERIF='Georgia,"Times New Roman",serif';
 const SANS='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
@@ -148,9 +149,9 @@ function espaciado(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px'}
 // d = {arriba, fecha, titulo, verso, ref, secciones:[{etiqueta, texto, caja}]}
 function dibujarImagen(ctx,logo,d){
   const W=1080,H=1920;
-  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7b4886');g.addColorStop(1,'#4a2752');
+  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#26406a');g.addColorStop(1,'#111c30');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const rg=ctx.createRadialGradient(W/2,300,10,W/2,300,560);rg.addColorStop(0,'rgba(247,221,227,.30)');rg.addColorStop(1,'rgba(247,221,227,0)');
+  const rg=ctx.createRadialGradient(W/2,300,10,W/2,300,560);rg.addColorStop(0,'rgba(243,213,138,.22)');rg.addColorStop(1,'rgba(243,213,138,0)');
   ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
 
@@ -159,21 +160,23 @@ function dibujarImagen(ctx,logo,d){
   if(logo){ctx.save();rectRedondo(ctx,lx,ly,L,L,38);ctx.clip();ctx.drawImage(logo,lx,ly,L,L);ctx.restore();
     ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=4;rectRedondo(ctx,lx,ly,L,L,38);ctx.stroke()}
   ctx.fillStyle='#ffffff';ctx.font=`600 60px ${SERIF}`;ctx.fillText('Un versículo para ti',W/2,ly+L+76);
+  const dy=LEMA?50:0;
+  if(LEMA){ctx.fillStyle='#f3d58a';ctx.font=`italic 36px ${SERIF}`;ctx.fillText(LEMA,W/2,ly+L+126)}
   // "Versículo para hoy" y la fecha
   ctx.fillStyle='#f3c96b';ctx.font=`700 32px ${SANS}`;espaciado(ctx,4);
-  ctx.fillText(d.arriba.toUpperCase(),W/2+2,ly+L+136);espaciado(ctx,0);
-  ctx.fillStyle='#f7dde3';ctx.font=`500 38px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186);
+  ctx.fillText(d.arriba.toUpperCase(),W/2+2,ly+L+136+dy);espaciado(ctx,0);
+  ctx.fillStyle='#e6dccb';ctx.font=`500 38px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);
 
   // tarjeta
-  const cx=60,cy=ly+L+226,cw=W-120,ch=1470-cy;
+  const cx=60,cy=ly+L+226+dy,cw=W-120,ch=1470-cy;
   const padX=64,padY=58,iw=cw-2*padX,ih=ch-2*padY;
   function medir(s){
     const b=[];let h=0;
     if(d.titulo){ctx.font=`700 ${Math.round(54*s)}px ${SERIF}`;const ls=partirLineas(ctx,d.titulo,iw);const lh=54*s*1.22;
-      b.push({tipo:'txt',font:ctx.font,color:'#6b3e75',ls,lh,y:h});h+=ls.length*lh+34*s}
+      b.push({tipo:'txt',font:ctx.font,color:'#7a2e43',ls,lh,y:h});h+=ls.length*lh+34*s}
     ctx.font=`${Math.round(50*s)}px ${SERIF}`;{const ls=partirLineas(ctx,'“'+d.verso+'”',iw);const lh=50*s*1.42;
       b.push({tipo:'txt',font:ctx.font,color:'#3b2a33',ls,lh,y:h});h+=ls.length*lh+16*s}
-    ctx.font=`700 ${Math.round(36*s)}px ${SANS}`;b.push({tipo:'txt',font:ctx.font,color:'#6b3e75',ls:[d.ref+'  ·  '+VERSION_IMG],lh:36*s*1.4,y:h});h+=36*s*1.4+34*s;
+    ctx.font=`700 ${Math.round(36*s)}px ${SANS}`;b.push({tipo:'txt',font:ctx.font,color:'#7a2e43',ls:[d.ref+'  ·  '+VERSION_IMG],lh:36*s*1.4,y:h});h+=36*s*1.4+34*s;
     (d.secciones||[]).forEach((sec,n)=>{
       const fs=Math.round(36*s),lh=fs*1.42,pad=sec.caja?30*s:0;
       ctx.font=`700 ${fs}px ${SANS}`;const etiqueta=sec.etiqueta?sec.etiqueta+' ':'';const ew=ctx.measureText(etiqueta).width;
@@ -200,7 +203,7 @@ function dibujarImagen(ctx,logo,d){
       if(x.caja){ctx.fillStyle='#fdf3e4';rectRedondo(ctx,bx,by,bw,x.h,18);ctx.fill();ctx.fillStyle='#d9a441';ctx.fillRect(bx,by,10,x.h)}
       ctx.textAlign='left';const tx=x.caja?bx+10+x.pad:bx;
       x.ls.forEach((l,i)=>{const y=by+x.pad+x.fs+i*x.lh;
-        if(i===0&&x.etiqueta){ctx.font=`700 ${x.fs}px ${SANS}`;ctx.fillStyle='#6b3e75';ctx.fillText(x.etiqueta,tx,y)}
+        if(i===0&&x.etiqueta){ctx.font=`700 ${x.fs}px ${SANS}`;ctx.fillStyle='#7a2e43';ctx.fillText(x.etiqueta,tx,y)}
         ctx.font=x.fuente;ctx.fillStyle='#3b2a33';ctx.fillText(l,tx+(i===0?x.ew:0),y)});
     }
   }
@@ -210,7 +213,7 @@ function dibujarImagen(ctx,logo,d){
   ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1550);
   ctx.font=`700 38px ${SANS}`;const lw=ctx.measureText(APP_URL_CORTO).width+72;
   ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1584,lw,80,40);ctx.fill();
-  ctx.fillStyle='#6b3e75';ctx.fillText(APP_URL_CORTO,W/2,1637);
+  ctx.fillStyle='#7a2e43';ctx.fillText(APP_URL_CORTO,W/2,1637);
 }
 
 let cacheImg={};
