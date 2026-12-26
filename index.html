@@ -105,7 +105,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
    <div id="lista"></div>
   </div>
   <div class="actions"><button class="btn main wide" data-a="regalar" type="button">🎁 Regalar esta app</button></div>
-  <p class="credit">Textos bíblicos: Reina-Valera 1909 (dominio público), con la ortografía actualizada y «el Señor» en lugar de «Jehová», para que la usen católicos y evangélicos.<br>Versión 41</p>
+  <p class="credit">Textos bíblicos: Reina-Valera 1909 (dominio público), con la ortografía actualizada y «el Señor» en lugar de «Jehová», para que la usen católicos y evangélicos.<br>Versión 42</p>
  </section>
 
  <section id="ver" hidden>
@@ -235,7 +235,7 @@ function compartirTexto(txt){
 async function compartirConImagen(p,txt){
   const file=p.file||await p;
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],text:APP_URL})}  // la imagen y solo el enlace, que se puede tocar y cabe en la franja libre de abajo
+    try{await navigator.share({files:[file],text:'Obtén la app aquí: '+APP_URL})}  // la imagen y solo el enlace, que se puede tocar y cabe en la franja libre de abajo
     catch(e){if(e&&e.name==='NotAllowedError')avisar('Toca Compartir otra vez')}
     return;
   }
