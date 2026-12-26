@@ -177,7 +177,7 @@ function dibujarImagen(ctx,logo,d){
       b.push({tipo:'txt',font:ctx.font,color:'#7a2e43',ls,lh,y:h});h+=ls.length*lh+34*s}
     ctx.font=`${Math.round(50*s)}px ${SERIF}`;{const ls=partirLineas(ctx,'“'+d.verso+'”',iw);const lh=50*s*1.42;
       b.push({tipo:'txt',font:ctx.font,color:'#3b2a33',ls,lh,y:h});h+=ls.length*lh+16*s}
-    ctx.font=`700 ${Math.round(36*s)}px ${SANS}`;b.push({tipo:'txt',font:ctx.font,color:'#7a2e43',ls:[d.ref+'  ·  '+VERSION_IMG],lh:36*s*1.4,y:h});h+=36*s*1.4+34*s;
+    ctx.font=`700 ${Math.round(36*s)}px ${SANS}`;b.push({tipo:'txt',font:ctx.font,color:'#7a2e43',ls:[d.ref],lh:36*s*1.4,y:h});h+=36*s*1.4+34*s;
     (d.secciones||[]).forEach((sec,n)=>{
       const fs=Math.round(36*s),lh=fs*1.42,pad=sec.caja?30*s:0;
       ctx.font=`700 ${fs}px ${SANS}`;const etiqueta=sec.etiqueta?sec.etiqueta+' ':'';const ew=ctx.measureText(etiqueta).width;
@@ -313,7 +313,7 @@ function prepararVerso(){
 }
 function compartir(){
   const v=actual.v[pos];
-  const txt=`*Un versículo para ti* · ${actual.n}\n\n“${v.t}”\n— ${v.r} (${VERSION})\n\n${v.a}\n\n${INVITA}`;
+  const txt=`*Un versículo para ti* · ${actual.n}\n\n“${v.t}”\n— ${v.r}\n\n${v.a}\n\n${INVITA}`;
   compartirConImagen(imagenVerso(),txt);
 }
 
@@ -354,7 +354,7 @@ function datosDevo(d){return {arriba:'',fecha:diaTexto(),titulo:d.ti,verso:d.t,r
 function imagenDevo(d){return hacerImagen('devo-'+fechaHoy(),datosDevo(d),'versiculo-para-hoy-'+fechaHoy()+'.png')}
 function compartirDevo(){
   const d=DEVOS[fechaHoy()]; if(!d) return;
-  const txt=`📖 *Un versículo para ti · ${diaTexto()}*\n*${d.ti}*\n\n“${d.t}”\n— ${d.r} (${VERSION})\n\n*Reflexión:* ${d.re}\n\n*Oración:* ${d.o}\n\n${INVITA}`;
+  const txt=`📖 *Un versículo para ti · ${diaTexto()}*\n*${d.ti}*\n\n“${d.t}”\n— ${d.r}\n\n*Reflexión:* ${d.re}\n\n*Oración:* ${d.o}\n\n${INVITA}`;
   compartirConImagen(imagenDevo(d),txt);
 }
 
