@@ -172,10 +172,10 @@ function dibujarImagen(ctx,logo,d){
   ctx.fillStyle='#ffffff';ctx.fillText('Un versículo',tx0,t1);ctx.fillText('para ti',tx0,t1+tlh);
   if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,t1+tlh+66);espaciado(ctx,0)}
   // la fecha abajo, centrada en todo el ancho
-  ctx.textAlign='center';ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+58);
+  ctx.textAlign='center';ctx.fillStyle='#f3c96b';ctx.font=`700 72px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+82);
 
   // tarjeta
-  const cx=36,cy=ly+L+86,cw=W-72,ch=1518-cy;
+  const cx=36,cy=ly+L+112,cw=W-72,ch=1518-cy;
   const padX=56,padY=54,iw=cw-2*padX,ih=ch-2*padY;
   function medir(s){
     const b=[];let h=0;
