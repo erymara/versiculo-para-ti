@@ -151,30 +151,29 @@ function dibujarImagen(ctx,logo,d){
   const W=1080,H=1920;
   let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#26406a');g.addColorStop(1,'#111c30');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const rg=ctx.createRadialGradient(W/2,300,10,W/2,300,560);rg.addColorStop(0,'rgba(243,213,138,.22)');rg.addColorStop(1,'rgba(243,213,138,0)');
+  const rg=ctx.createRadialGradient(200,360,10,200,360,520);rg.addColorStop(0,'rgba(243,213,138,.22)');rg.addColorStop(1,'rgba(243,213,138,0)');
   ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
 
-  // logo y nombre de la app
-  // el libro del logo, grande y recortado (sin el cuadro), para que se lea el lema de la tapa
-  const ly=50,L=380;
-  if(logo){const sx=128,sy=92,sh=386,k=L/sh,bx=(W-270*k)/2,X=v=>bx+(v-sx)*k,Y=v=>ly+(v-sy)*k;
-    ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle='#2f0e19';
+  // zonas seguras de Estados (WhatsApp e Instagram): nada importante arriba de 200 ni debajo de 1670
+  // cabecera horizontal: el libro del logo a la izquierda, el nombre y la fecha a la derecha
+  const ly=200,L=310;
+  const sx=128,sy=92,sh=386,k=L/sh,bw=270*k,bx=80,X=v=>bx+(v-sx)*k,Y=v=>ly+(v-sy)*k;
+  if(logo){
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=36;ctx.shadowOffsetY=14;ctx.fillStyle='#2f0e19';
     rectRedondo(ctx,X(132),Y(96),262*k,336*k,16*k);ctx.fill();ctx.restore();
     ctx.save();ctx.beginPath();rectRedondo(ctx,X(132),Y(96),262*k,336*k,16*k);
     ctx.moveTo(X(300),Y(426));ctx.lineTo(X(314),Y(426));ctx.lineTo(X(314),Y(476));ctx.lineTo(X(307),Y(466));ctx.lineTo(X(300),Y(476));ctx.closePath();
-    ctx.clip();ctx.drawImage(logo,sx,sy,270,sh,bx,ly,270*k,L);ctx.restore()}
-  ctx.fillStyle='#ffffff';ctx.font=`600 60px ${SERIF}`;ctx.fillText('Un versículo para ti',W/2,ly+L+76);
-  const dy=(LEMA?50:0)-(d.arriba?0:50);
-  if(LEMA){ctx.fillStyle='#f3d58a';ctx.font=`italic 36px ${SERIF}`;ctx.fillText(LEMA,W/2,ly+L+126)}
-  // "Versículo para hoy" y la fecha
-  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 32px ${SANS}`;espaciado(ctx,4);
-  ctx.fillText(d.arriba.toUpperCase(),W/2+2,ly+L+136+dy);espaciado(ctx,0);
-  ctx.fillStyle='#e6dccb';ctx.font=`500 38px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);}
-  else{ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);}
+    ctx.clip();ctx.drawImage(logo,sx,sy,270,sh,bx,ly,bw,L);ctx.restore()}
+  const tx0=bx+bw+50;ctx.textAlign='left';
+  ctx.fillStyle='#ffffff';ctx.font=`600 66px ${SERIF}`;ctx.fillText('Un versículo',tx0,ly+112);ctx.fillText('para ti',tx0,ly+188);
+  if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,ly+246);espaciado(ctx,0);
+    ctx.fillStyle='#e6dccb';ctx.font=`500 36px ${SANS}`;ctx.fillText(d.fecha,tx0,ly+290)}
+  else{ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,tx0,ly+256)}
+  ctx.textAlign='center';
 
   // tarjeta
-  const cx=36,cy=ly+L+226+dy,cw=W-72,ch=1665-cy;
+  const cx=36,cy=ly+L+30,cw=W-72,ch=1548-cy;
   const padX=56,padY=54,iw=cw-2*padX,ih=ch-2*padY;
   function medir(s){
     const b=[];let h=0;
@@ -215,11 +214,11 @@ function dibujarImagen(ctx,logo,d){
   }
 
   // invitación y enlace
-  ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font=`500 36px ${SANS}`;
-  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1745);
-  ctx.font=`700 38px ${SANS}`;const lw=ctx.measureText(APP_URL_CORTO).width+72;
-  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1779,lw,80,40);ctx.fill();
-  ctx.fillStyle='#1c2e4a';ctx.fillText(APP_URL_CORTO,W/2,1832);
+  ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font=`500 34px ${SANS}`;
+  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1594);
+  ctx.font=`700 34px ${SANS}`;const lw=ctx.measureText(APP_URL_CORTO).width+64;
+  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1610,lw,60,30);ctx.fill();
+  ctx.fillStyle='#1c2e4a';ctx.fillText(APP_URL_CORTO,W/2,1652);
 }
 
 let cacheImg={};
