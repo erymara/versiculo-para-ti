@@ -157,7 +157,7 @@ function dibujarImagen(ctx,logo,d){
 
   // logo y nombre de la app
   // el libro del logo, grande y recortado (sin el cuadro), para que se lea el lema de la tapa
-  const ly=100,L=440;
+  const ly=50,L=380;
   if(logo){const sx=128,sy=92,sh=386,k=L/sh,bx=(W-270*k)/2,X=v=>bx+(v-sx)*k,Y=v=>ly+(v-sy)*k;
     ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle='#2f0e19';
     rectRedondo(ctx,X(132),Y(96),262*k,336*k,16*k);ctx.fill();ctx.restore();
@@ -174,8 +174,8 @@ function dibujarImagen(ctx,logo,d){
   else{ctx.fillStyle='#f3c96b';ctx.font=`600 42px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+186+dy);}
 
   // tarjeta
-  const cx=60,cy=ly+L+226+dy,cw=W-120,ch=1530-cy;
-  const padX=64,padY=58,iw=cw-2*padX,ih=ch-2*padY;
+  const cx=36,cy=ly+L+226+dy,cw=W-72,ch=1665-cy;
+  const padX=56,padY=54,iw=cw-2*padX,ih=ch-2*padY;
   function medir(s){
     const b=[];let h=0;
     if(d.titulo){ctx.font=`700 ${Math.round(54*s)}px ${SERIF}`;const ls=partirLineas(ctx,d.titulo,iw);const lh=54*s*1.22;
@@ -194,7 +194,7 @@ function dibujarImagen(ctx,logo,d){
     if(!(d.secciones||[]).length)h-=34*s;
     return {b,h};
   }
-  let s=1,m=medir(s);
+  let s=1.15,m=medir(s);
   while(m.h>ih&&s>0.5){s-=0.03;m=medir(s)}
   // si el texto es corto, la tarjeta se achica y queda centrada
   const chU=Math.max(560,Math.min(ch,m.h+2*padY)),cyU=cy+(ch-chU)/2;
@@ -216,10 +216,10 @@ function dibujarImagen(ctx,logo,d){
 
   // invitación y enlace
   ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font=`500 36px ${SANS}`;
-  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1610);
+  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1745);
   ctx.font=`700 38px ${SANS}`;const lw=ctx.measureText(APP_URL_CORTO).width+72;
-  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1644,lw,80,40);ctx.fill();
-  ctx.fillStyle='#1c2e4a';ctx.fillText(APP_URL_CORTO,W/2,1697);
+  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1779,lw,80,40);ctx.fill();
+  ctx.fillStyle='#1c2e4a';ctx.fillText(APP_URL_CORTO,W/2,1832);
 }
 
 let cacheImg={};
