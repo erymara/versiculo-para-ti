@@ -105,7 +105,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
    <div id="lista"></div>
   </div>
   <div class="actions"><button class="btn main wide" data-a="regalar" type="button">🎁 Regalar esta app</button></div>
-  <p class="credit">Textos bíblicos: Reina-Valera 1909 (dominio público), con la ortografía actualizada y «el Señor» en lugar de «Jehová», para que la usen católicos y evangélicos.<br>Versión 43</p>
+  <p class="credit">Textos bíblicos: Reina-Valera 1909 (dominio público), con la ortografía actualizada y «el Señor» en lugar de «Jehová», para que la usen católicos y evangélicos.<br>Versión 44</p>
  </section>
 
  <section id="ver" hidden>
@@ -157,7 +157,7 @@ function dibujarImagen(ctx,logo,d){
 
   // zonas seguras de Estados (WhatsApp e Instagram): nada importante arriba de 200 ni debajo de 1670
   // cabecera horizontal: el libro del logo a la izquierda, el nombre y la fecha a la derecha
-  const ly=180,bx=40,BW=500,BH=logo?Math.round(BW*logo.height/logo.width):445,L=BH;
+  const ly=150,bx=40,BW=470,BH=logo?Math.round(BW*logo.height/logo.width):445,L=BH;
   if(logo) ctx.drawImage(logo,bx,ly,BW,BH);
   // el nombre tan grande como quepa en la columna derecha, en tres líneas
   const bw=BW,tx0=(bx+BW+W)/2,colW=W-(bx+BW)-110;ctx.textAlign='center';
@@ -166,10 +166,10 @@ function dibujarImagen(ctx,logo,d){
   ctx.fillStyle='#ffffff';ctx.fillText('Un',tx0,t1);ctx.fillText('versículo',tx0,t1+tlh);ctx.fillText('para ti',tx0,t1+2*tlh);
   if(d.arriba){ctx.fillStyle='#f3c96b';ctx.font=`700 30px ${SANS}`;espaciado(ctx,3);ctx.fillText(d.arriba.toUpperCase(),tx0,t1+2*tlh+66);espaciado(ctx,0)}
   // la fecha abajo, centrada en todo el ancho
-  ctx.textAlign='center';ctx.fillStyle='#f3c96b';ctx.font=`700 72px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+78);
+  ctx.textAlign='center';ctx.fillStyle='#f3c96b';ctx.font=`700 66px ${SANS}`;ctx.fillText(d.fecha,W/2,ly+L+70);
 
   // tarjeta
-  const cx=36,cy=ly+L+106,cw=W-72,ch=1518-cy;
+  const cx=36,cy=ly+L+94,cw=W-72,ch=1405-cy;
   const padX=56,padY=54,iw=cw-2*padX,ih=ch-2*padY;
   function medir(s){
     const b=[];let h=0;
@@ -211,10 +211,10 @@ function dibujarImagen(ctx,logo,d){
 
   // invitación y enlace
   ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font=`500 34px ${SANS}`;
-  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1564);
+  ctx.fillText('Si quieres seguir recibiendo esto, entra aquí:',W/2,1450);
   ctx.font=`700 34px ${SANS}`;const lw=ctx.measureText(APP_URL_CORTO).width+64;
-  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1580,lw,60,30);ctx.fill();
-  ctx.fillStyle='#1c2e4a';ctx.fillText(APP_URL_CORTO,W/2,1622);
+  ctx.fillStyle='#fffaf6';rectRedondo(ctx,(W-lw)/2,1466,lw,60,30);ctx.fill();
+  ctx.fillStyle='#1c2e4a';ctx.fillText(APP_URL_CORTO,W/2,1508);
 }
 
 let cacheImg={};
